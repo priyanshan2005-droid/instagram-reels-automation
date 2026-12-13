@@ -5,21 +5,28 @@ import requests
 import cloudinary
 import cloudinary.uploader
 import re
+from dotenv import load_dotenv
+load_dotenv("cred.env")
 
-# --- CREDENTIALS ---
-IG_USER_ID = "YOUR_IG_USER_ID"
-ACCESS_TOKEN = "YOUR_GRAPH_API_TOKEN"
+IG_USER_ID = os.getenv("IG_USER_ID")
+ACCESS_TOKEN = os.getenv("ACCESS_TOKEN")
 
 cloudinary.config( 
-  cloud_name = "YOUR_CLOUD_NAME", 
-  api_key = "YOUR_API_KEY", 
-  api_secret = "YOUR_SECRET_API_KEY" 
+  cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME"), 
+  api_key = os.getenv("CLOUDINARY_API_KEY"), 
+  api_secret = os.getenv("CLOUDINARY_API_SECRET") 
 )
 
 # --- FOLDERS ---
-QUEUE_FOLDER = "THE_FOLDER_TO_THE_PATH_OF_VIDEOS_YOU_TO_POST"
-POSTED_FOLDER = "THE_FOLDER_AFTER_POSTED"
-CAPTION = "YOUR_INSTAGRAM_CAPTION"
+QUEUE_FOLDER = "/run/media/priyan/Data/Queue"
+POSTED_FOLDER = "/run/media/priyan/Data/Posted"
+CAPTION = """👾
+.
+.
+.
+Dekhiye #BiggBoss20 ka naya episode, har roz raat 9 baje #JioHotstar par aur 10:30 baje #Colors par.
+
+#BiggBoss20 #BiggBossOnJioHotstar"""
 
 # 1. Get all mp4 files
 videos = [f for f in os.listdir(QUEUE_FOLDER) if f.endswith('.mp4')]
@@ -107,4 +114,3 @@ try:
 
 except Exception as e:
     print(f"Error: {e}")
-
